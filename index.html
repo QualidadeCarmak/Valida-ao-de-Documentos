@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Validação de Documentos</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #3b82f6;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      --sidebar-width: 260px;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ========== LOGIN ========== */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+      padding: 20px;
+    }
+
+    .login-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+    }
+
+    .login-card h1 {
+      font-size: 1.5rem;
+      color: var(--gray-900);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .login-card .subtitle {
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color .15s, box-shadow .15s;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+    }
+    .btn-warning:hover { background: #b45309; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--gray-300);
+      color: var(--gray-700);
+    }
+    .btn-outline:hover { background: var(--gray-50); }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-block { width: 100%; }
+
+    .error-msg {
+      background: #fef2f2;
+      color: #b91c1c;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* ========== APP LAYOUT ========== */
+    #app {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--gray-900);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-header p {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+      margin-top: 4px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      color: var(--gray-300);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all .15s;
+      margin-bottom: 4px;
+    }
+
+    .nav-item:hover { background: rgba(255,255,255,.06); color: white; }
+    .nav-item.active { background: var(--primary); color: white; }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .user-info .name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .user-info .role {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+
+    .main {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      padding: 28px 32px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .page-header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .page-header .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== CARDS / TABLE ========== */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filters input,
+    .filters select {
+      padding: 8px 12px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 160px;
+    }
+
+    .filters input { min-width: 220px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--gray-50);
+      font-weight: 600;
+      color: var(--gray-600);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:hover td { background: var(--gray-50); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-em_analise { background: #dbeafe; color: #1e40af; }
+    .badge-em_revisao { background: #fef3c7; color: #92400e; }
+    .badge-aguardando_aprovacao { background: #ffedd5; color: #9a3412; }
+    .badge-aprovado { background: #d1fae5; color: #065f46; }
+    .badge-devolvido { background: #fee2e2; color: #991b1b; }
+    .badge-cancelado { background: #f3f4f6; color: #4b5563; }
+    .badge-obsoleto { background: #e5e7eb; color: #6b7280; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-500);
+    }
+
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+    }
+
+    .modal-lg { max-width: 900px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--gray-400);
+      line-height: 1;
+      padding: 4px;
+    }
+    .modal-close:hover { color: var(--gray-700); }
+
+    .modal-body { padding: 24px; }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ========== DOCUMENT DETAIL ========== */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .preview-box {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .preview-box iframe,
+    .preview-box img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: 100%;
+      height: 70vh;
+      object-fit: contain;
+    }
+
+    .preview-box .no-preview {
+      text-align: center;
+      color: var(--gray-500);
+      padding: 40px;
+    }
+
+    .meta-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .meta-card h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .meta-row:last-child { border-bottom: none; }
+
+    .meta-row .label { color: var(--gray-500); }
+    .meta-row .value { font-weight: 600; text-align: right; max-width: 60%; }
+
+    .actions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .actions-box .btn { width: 100%; }
+
+    /* Timeline / Log */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: var(--gray-200);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .timeline-item .time {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+
+    .timeline-item .text {
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .comment-box {
+      margin-top: 12px;
+    }
+
+    .comment-box textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px 12px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .comments-list {
+      margin-top: 16px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      padding: 12px;
+      background: var(--gray-50);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .comment-item .author {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .comment-item .date {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+      margin-left: 8px;
+    }
+
+    .comment-item .body {
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* ========== UTILITIES ========== */
+    .text-muted { color: var(--gray-500); }
+    .text-sm { font-size: 0.85rem; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-3 { margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .gap-2 { gap: 8px; }
+    .items-center { align-items: center; }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert-warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .main { margin-left: 0; padding: 16px; }
+      .page-header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== LOGIN ========== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>Validação de Documentos</h1>
+      <p class="subtitle">Acesse com seu login corporativo</p>
+      <div class="error-msg" id="login-error"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">E-mail / Login</label>
+          <input type="email" id="login-email" required placeholder="seu.email@empresa.com" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+      <p class="text-sm text-muted mt-3" style="text-align:center">
+        Master: <strong>luan@qualidade.com</strong> / <strong>admin123</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- ========== APP ========== -->
+  <div id="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Validação Docs</h2>
+        <p>Controle de processos</p>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="documentos" onclick="navigate('documentos')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Documentos
+        </div>
+        <div class="nav-item" data-page="usuarios" id="nav-usuarios" onclick="navigate('usuarios')" style="display:none">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          Usuários
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">L</div>
+          <div>
+            <div class="name" id="user-name">Luan</div>
+            <div class="role" id="user-role">Master Admin</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm btn-block" onclick="logout()" style="color:#e5e7eb;border-color:rgba(255,255,255,.2)">Sair</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- PAGE: DOCUMENTOS -->
+      <div id="page-documentos">
+        <div class="page-header">
+          <h1>Documentos</h1>
+          <div class="actions" id="doc-actions">
+            <button class="btn btn-primary" id="btn-novo-doc" onclick="openModalUpload()" style="display:none">
+              + Novo Documento
+            </button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input type="text" id="filter-search" placeholder="Buscar por título ou código..." oninput="renderDocumentos()" />
+          <select id="filter-status" onchange="renderDocumentos()">
+            <option value="">Todos os status</option>
+            <option value="em_analise">Em Análise</option>
+            <option value="em_revisao">Em Revisão</option>
+            <option value="aguardando_aprovacao">Aguardando Aprovação</option>
+            <option value="aprovado">Aprovado</option>
+            <option value="devolvido">Devolvido</option>
+            <option value="cancelado">Cancelado</option>
+            <option value="obsoleto">Obsoleto</option>
+          </select>
+          <select id="filter-area" onchange="renderDocumentos()">
+            <option value="">Todas as áreas</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div id="docs-table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Título</th>
+                  <th>Área</th>
+                  <th>Tipo</th>
+                  <th>Versão</th>
+                  <th>Status</th>
+                  <th>Atualizado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="docs-tbody"></tbody>
+            </table>
+            <div class="empty-state hidden" id="docs-empty">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <p>Nenhum documento encontrado</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: USUÁRIOS (só Master) -->
+      <div id="page-usuarios" class="hidden">
+        <div class="page-header">
+          <h1>Usuários</h1>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="openModalUsuario()">+ Novo Usuário</button>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Área</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE: DETALHE DOCUMENTO -->
+      <div id="page-detalhe" class="hidden">
+        <div class="page-header">
+          <div>
+            <button class="btn btn-outline btn-sm" onclick="navigate('documentos')">← Voltar</button>
+            <h1 id="detalhe-titulo" style="margin-top:12px">Documento</h1>
+          </div>
+          <div class="actions" id="detalhe-actions"></div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <div class="preview-box" id="preview-container">
+              <div class="no-preview">Carregando preview...</div>
+            </div>
+          </div>
+          <div>
+            <div class="meta-card">
+              <h4>Informações</h4>
+              <div id="detalhe-meta"></div>
+            </div>
+
+            <div class="meta-card" id="detalhe-acoes-card">
+              <h4>Ações</h4>
+              <div class="actions-box" id="detalhe-acoes-box"></div>
+            </div>
+
+            <div class="meta-card">
+              <h4>Comentários</h4>
+              <div class="comment-box">
+                <textarea id="novo-comentario" placeholder="Escreva uma observação ou comentário..."></textarea>
+                <button class="btn btn-primary btn-sm mt-2" onclick="adicionarComentario()">Enviar Comentário</button>
+              </div>
+              <div class="comments-list" id="lista-comentarios"></div>
+            </div>
+
+            <div class="meta-card">
+              <h4>Histórico</h4>
+              <div class="timeline" id="detalhe-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: NOVO DOCUMENTO -->
+  <div class="modal-overlay" id="modal-upload">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Novo Documento</h3>
+        <button class="modal-close" onclick="closeModal('modal-upload')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-upload">
+          <div class="form-group">
+            <label for="doc-codigo">Código do Documento</label>
+            <input type="text" id="doc-codigo" required placeholder="Ex: POP-001" />
+          </div>
+          <div class="form-group">
+            <label for="doc-titulo">Título</label>
+            <input type="text" id="doc-titulo" required placeholder="Ex: Procedimento de Controle de Qualidade" />
+          </div>
+          <div class="form-group">
+            <label for="doc-area">Área</label>
+            <select id="doc-area" required>
+              <option value="Qualidade">Qualidade</option>
+              <option value="Produção">Produção</option>
+              <option value="Engenharia">Engenharia</option>
+              <option value="RH">Recursos Humanos</option>
+              <option value="Financeiro">Financeiro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="doc-tipo">Tipo</label>
+            <select id="doc-tipo" required>
+              <option value="POP">POP (Procedimento Operacional Padrão)</option>
+              <option value="IT">IT (Instrução de Trabalho)</option>
+              <option value="Manual">Manual</option>
+              <option value="Política">Política</option>
+              <option value="Formulário">Formulário</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="doc-arquivo">Arquivo (PDF, PNG, JPG)</label>
+            <input type="file" id="doc-arquivo" accept=".pdf,.png,.jpg,.jpeg" />
+          </div>
+          <div class="form-group">
+            <label for="doc-obs">Observações iniciais</label>
+            <textarea id="doc-obs" rows="3" placeholder="Detalhes adicionais..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-upload')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarDocumento()">Salvar Documento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO USUÁRIO -->
+  <div class="modal-overlay" id="modal-usuario">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Novo Usuário</h3>
+        <button class="modal-close" onclick="closeModal('modal-usuario')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-usuario">
+          <div class="form-group">
+            <label for="usr-nome">Nome completo</label>
+            <input type="text" id="usr-nome" required placeholder="Ex: Maria Silva" />
+          </div>
+          <div class="form-group">
+            <label for="usr-email">E-mail</label>
+            <input type="email" id="usr-email" required placeholder="maria@qualidade.com" />
+          </div>
+          <div class="form-group">
+            <label for="usr-senha">Senha</label>
+            <input type="password" id="usr-senha" required placeholder="••••••••" />
+          </div>
+          <div class="form-group">
+            <label for="usr-area">Área</label>
+            <select id="usr-area" required>
+              <option value="Qualidade">Qualidade</option>
+              <option value="Produção">Produção</option>
+              <option value="Engenharia">Engenharia</option>
+              <option value="RH">Recursos Humanos</option>
+              <option value="Financeiro">Financeiro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="usr-perfil">Perfil</label>
+            <select id="usr-perfil" required>
+              <option value="analista">Analista / Revisor</option>
+              <option value="aprovador">Aprovador</option>
+              <option value="master">Master Admin</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-usuario')">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarUsuario()">Cadastrar Usuário</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== ESTADO INICIAL ==========
+    const STATUS_LABELS = {
+      em_analise: 'Em Análise',
+      em_revisao: 'Em Revisão',
+      aguardando_aprovacao: 'Aguardando Aprovação',
+      aprovado: 'Aprovado',
+      devolvido: 'Devolvido',
+      cancelado: 'Cancelado',
+      obsoleto: 'Obsoleto'
+    };
+
+    const AREAS = ['Qualidade', 'Produção', 'Engenharia', 'RH', 'Financeiro'];
+
+    let currentUser = null;
+    let currentDocId = null;
+
+    let users = JSON.parse(localStorage.getItem('svd_users')) || [
+      { id: 1, nome: 'Luan', email: 'luan@qualidade.com', senha: 'admin123', area: 'Qualidade', perfil: 'master', ativo: true },
+      { id: 2, nome: 'Ana Souza', email: 'ana@qualidade.com', senha: '123', area: 'Produção', perfil: 'analista', ativo: true },
+      { id: 3, nome: 'Carlos Lima', email: 'carlos@qualidade.com', senha: '123', area: 'Engenharia', perfil: 'aprovador', ativo: true }
+    ];
+
+    let documentos = JSON.parse(localStorage.getItem('svd_docs')) || [
+      {
+        id: 101,
+        codigo: 'POP-QLD-001',
+        titulo: 'Controle de Documentos e Registros',
+        area: 'Qualidade',
+        tipo: 'POP',
+        versao: '1.0',
+        status: 'aprovado',
+        autor: 'Luan',
+        atualizado: '2026-12-01 14:30',
+        arquivoNome: 'POP-QLD-001.pdf',
+        arquivoUrl: '',
+        comentarios: [
+          { autor: 'Carlos Lima', data: '01/12/2026 14:25', texto: 'Documento revisado e de acordo com a norma ISO 9001.' }
+        ],
+        historico: [
+          { data: '28/11/2026 09:00', texto: 'Documento criado por Luan (v1.0)' },
+          { data: '30/11/2026 16:10', texto: 'Enviado para aprovação' },
+          { data: '01/12/2026 14:30', texto: 'Aprovado por Carlos Lima' }
+        ]
+      },
+      {
+        id: 102,
+        codigo: 'IT-PRD-014',
+        titulo: 'Inspeção Visual na Linha de Montagem',
+        area: 'Produção',
+        tipo: 'IT',
+        versao: '2.1',
+        status: 'aguardando_aprovacao',
+        autor: 'Ana Souza',
+        atualizado: '2026-12-05 11:15',
+        arquivoNome: 'IT-PRD-014.pdf',
+        arquivoUrl: '',
+        comentarios: [],
+        historico: [
+          { data: '04/12/2026 10:00', texto: 'Nova revisão v2.1 submetida por Ana Souza' },
+          { data: '05/12/2026 11:15', texto: 'Encaminhado para aprovação final' }
+        ]
+      },
+      {
+        id: 103,
+        codigo: 'POL-ENG-003',
+        titulo: 'Gestão de Mudanças de Projeto',
+        area: 'Engenharia',
+        tipo: 'Política',
+        versao: '1.0',
+        status: 'em_analise',
+        autor: 'Carlos Lima',
+        atualizado: '2026-12-07 09:40',
+        arquivoNome: 'POL-ENG-003.pdf',
+        arquivoUrl: '',
+        comentarios: [],
+        historico: [
+          { data: '07/12/2026 09:40', texto: 'Documento criado por Carlos Lima (v1.0)' }
+        ]
+      }
+    ];
+
+    function persist() {
+      localStorage.setItem('svd_users', JSON.stringify(users));
+      localStorage.setItem('svd_docs', JSON.stringify(documentos));
+    }
+
+    // ========== LOGIN & SESSÃO ==========
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const senha = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+
+      const user = users.find(u => u.email.toLowerCase() === email && u.senha === senha && u.ativo);
+      if (!user) {
+        errEl.textContent = 'Credenciais inválidas ou usuário inativo.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      errEl.style.display = 'none';
+      currentUser = user;
+      sessionStorage.setItem('svd_session', JSON.stringify(user));
+      initApp();
+    });
+
+    function logout() {
+      currentUser = null;
+      sessionStorage.removeItem('svd_session');
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('login-form').reset();
+    }
+
+    function initApp() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+
+      document.getElementById('user-avatar').textContent = currentUser.nome.charAt(0).toUpperCase();
+      document.getElementById('user-name').textContent = currentUser.nome;
+      const roleMap = { master: 'Master Admin', aprovador: 'Aprovador', analista: 'Analista' };
+      document.getElementById('user-role').textContent = `${roleMap[currentUser.perfil] || currentUser.perfil} • ${currentUser.area}`;
+
+      document.getElementById('nav-usuarios').style.display = currentUser.perfil === 'master' ? 'flex' : 'none';
+      document.getElementById('btn-novo-doc').style.display = 'inline-flex';
+
+      const filterArea = document.getElementById('filter-area');
+      filterArea.innerHTML = '<option value="">Todas as áreas</option>' +
+        AREAS.map(a => `<option value="${a}">${a}</option>`).join('');
+
+      navigate('documentos');
+    }
+
+    // ========== NAVEGAÇÃO ==========
+    function navigate(page) {
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.page === page);
+      });
+
+      document.getElementById('page-documentos').classList.add('hidden');
+      document.getElementById('page-usuarios').classList.add('hidden');
+      document.getElementById('page-detalhe').classList.add('hidden');
+
+      if (page === 'documentos') {
+        document.getElementById('page-documentos').classList.remove('hidden');
+        renderDocumentos();
+      } else if (page === 'usuarios' && currentUser.perfil === 'master') {
+        document.getElementById('page-usuarios').classList.remove('hidden');
+        renderUsuarios();
+      } else if (page === 'detalhe') {
+        document.getElementById('page-detalhe').classList.remove('hidden');
+      }
+    }
+
+    // ========== DOCUMENTOS ==========
+    function renderDocumentos() {
+      const search = document.getElementById('filter-search').value.toLowerCase();
+      const status = document.getElementById('filter-status').value;
+      const area = document.getElementById('filter-area').value;
+
+      const filtered = documentos.filter(d => {
+        const matchSearch = d.titulo.toLowerCase().includes(search) || d.codigo.toLowerCase().includes(search);
+        const matchStatus = !status || d.status === status;
+        const matchArea = !area || d.area === area;
+        return matchSearch && matchStatus && matchArea;
+      });
+
+      const tbody = document.getElementById('docs-tbody');
+      const empty = document.getElementById('docs-empty');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      tbody.innerHTML = filtered.map(d => `
+        <tr>
+          <td><strong>${d.codigo}</strong></td>
+          <td>${d.titulo}</td>
+          <td>${d.area}</td>
+          <td>${d.tipo}</td>
+          <td>v${d.versao}</td>
+          <td><span class="badge badge-${d.status}">${STATUS_LABELS[d.status] || d.status}</span></td>
+          <td class="text-muted text-sm">${d.atualizado}</td>
+          <td style="text-align:right">
+            <button class="btn btn-outline btn-sm" onclick="verDocumento(${d.id})">Abrir</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openModalUpload() {
+      document.getElementById('form-upload').reset();
+      document.getElementById('modal-upload').classList.add('show');
+    }
+
+    function salvarDocumento() {
+      const codigo = document.getElementById('doc-codigo').value.trim();
+      const titulo = document.getElementById('doc-titulo').value.trim();
+      const area = document.getElementById('doc-area').value;
+      const tipo = document.getElementById('doc-tipo').value;
+      const obs = document.getElementById('doc-obs').value.trim();
+      const fileInput = document.getElementById('doc-arquivo');
+
+      if (!codigo || !titulo) {
+        alert('Preencha o código e o título do documento.');
+        return;
+      }
+
+      const now = formatNow();
+      let arquivoNome = `${codigo}.pdf`;
+      let arquivoUrl = '';
+
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        arquivoNome = file.name;
+        arquivoUrl = URL.createObjectURL(file);
+      }
+
+      const novoDoc = {
+        id: Date.now(),
+        codigo,
+        titulo,
+        area,
+        tipo,
+        versao: '1.0',
+        status: 'em_analise',
+        autor: currentUser.nome,
+        atualizado: now,
+        arquivoNome,
+        arquivoUrl,
+        comentarios: obs ? [{ autor: currentUser.nome, data: now, texto: obs }] : [],
+        historico: [{ data: now, texto: `Documento criado por ${currentUser.nome} (v1.0)` }]
+      };
+
+      documentos.unshift(novoDoc);
+      persist();
+      closeModal('modal-upload');
+      renderDocumentos();
+    }
+
+    // ========== DETALHE DO DOCUMENTO ==========
+    function verDocumento(id) {
+      currentDocId = id;
+      const doc = documentos.find(d => d.id === id);
+      if (!doc) return;
+
+      document.getElementById('detalhe-titulo').textContent = `${doc.codigo} — ${doc.titulo}`;
+
+      // Preview
+      const previewEl = document.getElementById('preview-container');
+      if (doc.arquivoUrl) {
+        if (doc.arquivoNome.toLowerCase().endsWith('.pdf')) {
+          previewEl.innerHTML = `<iframe src="${doc.arquivoUrl}" title="Preview PDF"></iframe>`;
+        } else {
+          previewEl.innerHTML = `<img src="${doc.arquivoUrl}" alt="${doc.titulo}" />`;
+        }
+      } else {
+        previewEl.innerHTML = `
+          <div class="no-preview">
+            <p style="font-size:1.1rem;font-weight:600;color:var(--gray-700);margin-bottom:6px">${doc.arquivoNome}</p>
+            <p class="text-sm">Documento registrado no sistema (${doc.tipo} • v${doc.versao}).</p>
+            <p class="text-sm mt-2">Anexe um arquivo real ao cadastrar um novo documento para visualizar o preview.</p>
+          </div>
+        `;
+      }
+
+      // Meta
+      document.getElementById('detalhe-meta').innerHTML = `
+        <div class="meta-row"><span class="label">Código</span><span class="value">${doc.codigo}</span></div>
+        <div class="meta-row"><span class="label">Área</span><span class="value">${doc.area}</span></div>
+        <div class="meta-row"><span class="label">Tipo</span><span class="value">${doc.tipo}</span></div>
+        <div class="meta-row"><span class="label">Versão</span><span class="value">v${doc.versao}</span></div>
+        <div class="meta-row"><span class="label">Autor</span><span class="value">${doc.autor}</span></div>
+        <div class="meta-row"><span class="label">Status</span><span class="value"><span class="badge badge-${doc.status}">${STATUS_LABELS[doc.status]}</span></span></div>
+        <div class="meta-row"><span class="label">Atualizado</span><span class="value">${doc.atualizado}</span></div>
+      `;
+
+      // Ações de fluxo
+      const acoesBox = document.getElementById('detalhe-acoes-box');
+      let btns = '';
+      if (doc.status === 'em_analise' || doc.status === 'devolvido') {
+        btns += `<button class="btn btn-warning btn-sm" onclick="mudarStatus('em_revisao')">Enviar para Revisão</button>`;
+        btns += `<button class="btn btn-primary btn-sm" onclick="mudarStatus('aguardando_aprovacao')">Enviar para Aprovação</button>`;
+      }
+      if (doc.status === 'em_revisao') {
+        btns += `<button class="btn btn-primary btn-sm" onclick="mudarStatus('aguardando_aprovacao')">Concluir Revisão (Aprovação)</button>`;
+        btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('devolvido')">Devolver ao Autor</button>`;
+      }
+      if (doc.status === 'aguardando_aprovacao' && (currentUser.perfil === 'aprovador' || currentUser.perfil === 'master')) {
+        btns += `<button class="btn btn-success btn-sm" onclick="mudarStatus('aprovado')">Aprovar Documento</button>`;
+        btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('devolvido')">Devolver para Ajustes</button>`;
+      }
+      if (doc.status === 'aprovado' && currentUser.perfil === 'master') {
+        btns += `<button class="btn btn-outline btn-sm" onclick="novaRevisao()">Iniciar Nova Revisão</button>`;
+        btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('obsoleto')">Marcar como Obsoleto</button>`;
+      }
+      if (!btns) {
+        btns = `<p class="text-sm text-muted">Nenhuma ação de fluxo disponível para seu perfil neste status.</p>`;
+      }
+      acoesBox.innerHTML = btns;
+
+      // Comentários
+      renderComentarios(doc);
+
+      // Histórico
+      document.getElementById('detalhe-timeline').innerHTML = doc.historico.map(h => `
+        <div class="timeline-item">
+          <div class="time">${h.data}</div>
+          <div class="text">${h.texto}</div>
+        </div>
+      `).join('');
+
+      navigate('detalhe');
+    }
+
+    function mudarStatus(novoStatus) {
+      const doc = documentos.find(d => d.id === currentDocId);
+      if (!doc) return;
+      const now = formatNow();
+      doc.status = novoStatus;
+      doc.atualizado = now;
+      doc.historico.unshift({
+        data: now,
+        texto: `Status alterado para "${STATUS_LABELS[novoStatus]}" por ${currentUser.nome}`
+      });
+      persist();
+      verDocumento(currentDocId);
+    }
+
+    function novaRevisao() {
+      const doc = documentos.find(d => d.id === currentDocId);
+      if (!doc) return;
+      const now = formatNow();
+      const major = parseInt(doc.versao.split('.')[0], 10) + 1;
+      doc.versao = `${major}.0`;
+      doc.status = 'em_revisao';
+      doc.atualizado = now;
+      doc.historico.unshift({
+        data: now,
+        texto: `Iniciada revisão v${doc.versao} por ${currentUser.nome}`
+      });
+      persist();
+      verDocumento(currentDocId);
+    }
+
+    function renderComentarios(doc) {
+      const list = document.getElementById('lista-comentarios');
+      if (!doc.comentarios || doc.comentarios.length === 0) {
+        list.innerHTML = '<p class="text-sm text-muted">Nenhum comentário registrado.</p>';
+        return;
+      }
+      list.innerHTML = doc.comentarios.map(c => `
+        <div class="comment-item">
+          <div><span class="author">${c.autor}</span><span class="date">${c.data}</span></div>
+          <div class="body">${c.texto}</div>
+        </div>
+      `).join('');
+    }
+
+    function adicionarComentario() {
+      const input = document.getElementById('novo-comentario');
+      const texto = input.value.trim();
+      if (!texto) return;
+
+      const doc = documentos.find(d => d.id === currentDocId);
+      if (!doc) return;
+
+      const now = formatNow();
+      doc.comentarios.unshift({ autor: currentUser.nome, data: now, texto });
+      doc.historico.unshift({ data: now, texto: `${currentUser.nome} adicionou um comentário` });
+      input.value = '';
+      persist();
+      verDocumento(currentDocId);
+    }
+
+    // ========== USUÁRIOS ==========
+    function renderUsuarios() {
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td><strong>${u.nome}</strong></td>
+          <td>${u.email}</td>
+          <td>${u.area}</td>
+          <td>
+            <span class="badge ${u.ativo ? 'badge-aprovado' : 'badge-cancelado'}">
+              ${u.ativo ? 'Ativo' : 'Inativo'}
+            </span>
+          </td>
+          <td style="text-align:right">
+            ${u.email !== 'luan@qualidade.com' ? `
+              <button class="btn btn-outline btn-sm" onclick="toggleUser(${u.id})">
+                ${u.ativo ? 'Desativar' : 'Ativar'}
+              </button>
+            ` : '<span class="text-sm text-muted">Master</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openModalUsuario() {
+      document.getElementById('form-usuario').reset();
+      document.getElementById('modal-usuario').classList.add('show');
+    }
+
+    function salvarUsuario() {
+      const nome = document.getElementById('usr-nome').value.trim();
+      const email = document.getElementById('usr-email').value.trim();
+      const senha = document.getElementById('usr-senha').value;
+      const area = document.getElementById('usr-area').value;
+      const perfil = document.getElementById('usr-perfil').value;
+
+      if (!nome || !email || !senha) {
+        alert('Preencha todos os campos obrigatórios.');
+        return;
+      }
+
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        alert('Já existe um usuário com este e-mail.');
+        return;
+      }
+
+      users.push({ id: Date.now(), nome, email, senha, area, perfil, ativo: true });
+      persist();
+      closeModal('modal-usuario');
+      renderUsuarios();
+    }
+
+    function toggleUser(id) {
+      const u = users.find(user => user.id === id);
+      if (u) {
+        u.ativo = !u.ativo;
+        persist();
+        renderUsuarios();
+      }
+    }
+
+    // ========== HELPERS ==========
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('show');
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Restaurar sessão se recarregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = sessionStorage.getItem('svd_session');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        initApp();
+      }
+    });
+  </script>
+</body>
+</html>
