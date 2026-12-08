@@ -117,43 +117,26 @@
       transition: all .15s;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
+    .btn-primary { background: var(--primary); color: white; }
     .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-success {
-      background: var(--success);
-      color: white;
-    }
+    .btn-success { background: var(--success); color: white; }
     .btn-success:hover { background: #047857; }
-
-    .btn-warning {
-      background: var(--warning);
-      color: white;
-    }
+    .btn-warning { background: var(--warning); color: white; }
     .btn-warning:hover { background: #b45309; }
-
-    .btn-danger {
-      background: var(--danger);
-      color: white;
-    }
+    .btn-danger { background: var(--danger); color: white; }
     .btn-danger:hover { background: #b91c1c; }
-
     .btn-outline {
       background: white;
       border: 1px solid var(--gray-300);
       color: var(--gray-700);
     }
     .btn-outline:hover { background: var(--gray-50); }
-
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.85rem;
-    }
-
+    .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
     .btn-block { width: 100%; }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .error-msg {
       background: #fef2f2;
@@ -218,6 +201,7 @@
       font-weight: 500;
       transition: all .15s;
       margin-bottom: 4px;
+      position: relative;
     }
 
     .nav-item:hover { background: rgba(255,255,255,.06); color: white; }
@@ -227,6 +211,24 @@
       width: 20px;
       height: 20px;
       flex-shrink: 0;
+    }
+
+    .nav-badge {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--danger);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
     }
 
     .sidebar-footer {
@@ -253,15 +255,8 @@
       font-size: 0.9rem;
     }
 
-    .user-info .name {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .user-info .role {
-      font-size: 0.75rem;
-      color: var(--gray-400);
-    }
+    .user-info .name { font-size: 0.9rem; font-weight: 600; }
+    .user-info .role { font-size: 0.75rem; color: var(--gray-400); }
 
     .main {
       margin-left: var(--sidebar-width);
@@ -350,7 +345,7 @@
       white-space: nowrap;
     }
 
-    .badge-em_analise { background: #dbeafe; color: #1e40af; }
+    .badge-pendente_revisao { background: #dbeafe; color: #1e40af; }
     .badge-em_revisao { background: #fef3c7; color: #92400e; }
     .badge-aguardando_aprovacao { background: #ffedd5; color: #9a3412; }
     .badge-aprovado { background: #d1fae5; color: #065f46; }
@@ -395,7 +390,7 @@
       box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
     }
 
-    .modal-lg { max-width: 900px; }
+    .modal-lg { max-width: 720px; }
 
     .modal-header {
       display: flex;
@@ -493,7 +488,6 @@
     }
 
     .meta-row:last-child { border-bottom: none; }
-
     .meta-row .label { color: var(--gray-500); }
     .meta-row .value { font-weight: 600; text-align: right; max-width: 60%; }
 
@@ -549,9 +543,7 @@
       margin-top: 2px;
     }
 
-    .comment-box {
-      margin-top: 12px;
-    }
+    .comment-box { margin-top: 12px; }
 
     .comment-box textarea {
       width: 100%;
@@ -577,21 +569,52 @@
       margin-bottom: 8px;
     }
 
-    .comment-item .author {
-      font-weight: 600;
-      font-size: 0.85rem;
+    .comment-item .author { font-weight: 600; font-size: 0.85rem; }
+    .comment-item .date { font-size: 0.75rem; color: var(--gray-400); margin-left: 8px; }
+    .comment-item .body { font-size: 0.9rem; margin-top: 4px; }
+
+    /* Notifications */
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .comment-item .date {
-      font-size: 0.75rem;
-      color: var(--gray-400);
-      margin-left: 8px;
+    .notif-item {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      border-left: 4px solid var(--primary);
+      transition: background .15s;
     }
 
-    .comment-item .body {
-      font-size: 0.9rem;
-      margin-top: 4px;
+    .notif-item:hover { background: var(--gray-50); }
+    .notif-item.read {
+      opacity: 0.7;
+      border-left-color: var(--gray-300);
     }
+
+    .notif-item .notif-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notif-item .notif-body { flex: 1; }
+    .notif-item .notif-title { font-weight: 600; font-size: 0.95rem; }
+    .notif-item .notif-text { font-size: 0.85rem; color: var(--gray-600); margin-top: 2px; }
+    .notif-item .notif-time { font-size: 0.75rem; color: var(--gray-400); margin-top: 4px; }
 
     /* ========== UTILITIES ========== */
     .text-muted { color: var(--gray-500); }
@@ -613,6 +636,17 @@
     .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .alert-warning { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .alert-danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .role-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
 
     /* Responsive */
     @media (max-width: 768px) {
@@ -659,6 +693,11 @@
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           Documentos
         </div>
+        <div class="nav-item" data-page="notificacoes" onclick="navigate('notificacoes')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          Notificações
+          <span class="nav-badge hidden" id="notif-badge">0</span>
+        </div>
         <div class="nav-item" data-page="usuarios" id="nav-usuarios" onclick="navigate('usuarios')" style="display:none">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           Usuários
@@ -682,7 +721,7 @@
         <div class="page-header">
           <h1>Documentos</h1>
           <div class="actions" id="doc-actions">
-            <button class="btn btn-primary" id="btn-novo-doc" onclick="openModalUpload()" style="display:none">
+            <button class="btn btn-primary" id="btn-novo-doc" onclick="openModalUpload()">
               + Novo Documento
             </button>
           </div>
@@ -692,7 +731,7 @@
           <input type="text" id="filter-search" placeholder="Buscar por título ou código..." oninput="renderDocumentos()" />
           <select id="filter-status" onchange="renderDocumentos()">
             <option value="">Todos os status</option>
-            <option value="em_analise">Em Análise</option>
+            <option value="pendente_revisao">Pendente Revisão</option>
             <option value="em_revisao">Em Revisão</option>
             <option value="aguardando_aprovacao">Aguardando Aprovação</option>
             <option value="aprovado">Aprovado</option>
@@ -702,6 +741,12 @@
           </select>
           <select id="filter-area" onchange="renderDocumentos()">
             <option value="">Todas as áreas</option>
+          </select>
+          <select id="filter-papel" onchange="renderDocumentos()">
+            <option value="">Meus papéis (todos)</option>
+            <option value="elaborador">Sou Elaborador</option>
+            <option value="revisor">Sou Revisor</option>
+            <option value="aprovador">Sou Aprovador</option>
           </select>
         </div>
 
@@ -716,6 +761,7 @@
                   <th>Tipo</th>
                   <th>Versão</th>
                   <th>Status</th>
+                  <th>Papéis</th>
                   <th>Atualizado</th>
                   <th></th>
                 </tr>
@@ -730,6 +776,20 @@
         </div>
       </div>
 
+      <!-- PAGE: NOTIFICAÇÕES -->
+      <div id="page-notificacoes" class="hidden">
+        <div class="page-header">
+          <h1>Notificações</h1>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm" onclick="marcarTodasLidas()">Marcar todas como lidas</button>
+          </div>
+        </div>
+        <div class="notif-list" id="notif-list"></div>
+        <div class="empty-state hidden" id="notif-empty">
+          <p>Nenhuma notificação no momento.</p>
+        </div>
+      </div>
+
       <!-- PAGE: USUÁRIOS (só Master) -->
       <div id="page-usuarios" class="hidden">
         <div class="page-header">
@@ -738,6 +798,10 @@
             <button class="btn btn-primary" onclick="openModalUsuario()">+ Novo Usuário</button>
           </div>
         </div>
+        <div class="alert alert-info">
+          O mesmo usuário pode atuar como <strong>Elaborador</strong>, <strong>Revisor</strong> ou <strong>Aprovador</strong> em documentos diferentes.
+          O Aprovador de cada documento costuma ser o gestor da área, mas a definição é feita no momento do cadastro do documento.
+        </div>
         <div class="card">
           <table>
             <thead>
@@ -745,6 +809,7 @@
                 <th>Nome</th>
                 <th>E-mail</th>
                 <th>Área</th>
+                <th>Perfil base</th>
                 <th>Status</th>
                 <th></th>
               </tr>
@@ -776,6 +841,11 @@
               <div id="detalhe-meta"></div>
             </div>
 
+            <div class="meta-card" id="detalhe-papeis-card">
+              <h4>Papéis do Processo</h4>
+              <div id="detalhe-papeis"></div>
+            </div>
+
             <div class="meta-card" id="detalhe-acoes-card">
               <h4>Ações</h4>
               <div class="actions-box" id="detalhe-acoes-box"></div>
@@ -802,7 +872,7 @@
 
   <!-- MODAL: NOVO DOCUMENTO -->
   <div class="modal-overlay" id="modal-upload">
-    <div class="modal">
+    <div class="modal modal-lg">
       <div class="modal-header">
         <h3>Novo Documento</h3>
         <button class="modal-close" onclick="closeModal('modal-upload')">&times;</button>
@@ -817,26 +887,49 @@
             <label for="doc-titulo">Título</label>
             <input type="text" id="doc-titulo" required placeholder="Ex: Procedimento de Controle de Qualidade" />
           </div>
-          <div class="form-group">
-            <label for="doc-area">Área</label>
-            <select id="doc-area" required>
-              <option value="Qualidade">Qualidade</option>
-              <option value="Produção">Produção</option>
-              <option value="Engenharia">Engenharia</option>
-              <option value="RH">Recursos Humanos</option>
-              <option value="Financeiro">Financeiro</option>
-            </select>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label for="doc-area">Área</label>
+              <select id="doc-area" required onchange="preencherAprovadorPorArea()">
+                <option value="Qualidade">Qualidade</option>
+                <option value="Produção">Produção</option>
+                <option value="Engenharia">Engenharia</option>
+                <option value="RH">Recursos Humanos</option>
+                <option value="Financeiro">Financeiro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="doc-tipo">Tipo</label>
+              <select id="doc-tipo" required>
+                <option value="POP">POP (Procedimento Operacional Padrão)</option>
+                <option value="IT">IT (Instrução de Trabalho)</option>
+                <option value="Manual">Manual</option>
+                <option value="Política">Política</option>
+                <option value="Formulário">Formulário</option>
+                <option value="Fluxograma">Fluxograma / Imagem</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="doc-tipo">Tipo</label>
-            <select id="doc-tipo" required>
-              <option value="POP">POP (Procedimento Operacional Padrão)</option>
-              <option value="IT">IT (Instrução de Trabalho)</option>
-              <option value="Manual">Manual</option>
-              <option value="Política">Política</option>
-              <option value="Formulário">Formulário</option>
-            </select>
+
+          <div class="alert alert-info" style="margin-bottom:16px">
+            Defina os responsáveis deste documento. O mesmo usuário pode ter papéis diferentes em outros processos.
           </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label for="doc-elaborador">Elaborador</label>
+              <select id="doc-elaborador" required></select>
+            </div>
+            <div class="form-group">
+              <label for="doc-revisor">Revisor</label>
+              <select id="doc-revisor" required></select>
+            </div>
+            <div class="form-group">
+              <label for="doc-aprovador">Aprovador (Gestor)</label>
+              <select id="doc-aprovador" required></select>
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="doc-arquivo">Arquivo (PDF, PNG, JPG)</label>
             <input type="file" id="doc-arquivo" accept=".pdf,.png,.jpg,.jpeg" />
@@ -854,15 +947,16 @@
     </div>
   </div>
 
-  <!-- MODAL: NOVO USUÁRIO -->
+  <!-- MODAL: NOVO / EDITAR USUÁRIO -->
   <div class="modal-overlay" id="modal-usuario">
     <div class="modal">
       <div class="modal-header">
-        <h3>Novo Usuário</h3>
+        <h3 id="modal-usuario-titulo">Novo Usuário</h3>
         <button class="modal-close" onclick="closeModal('modal-usuario')">&times;</button>
       </div>
       <div class="modal-body">
         <form id="form-usuario">
+          <input type="hidden" id="usr-id" value="" />
           <div class="form-group">
             <label for="usr-nome">Nome completo</label>
             <input type="text" id="usr-nome" required placeholder="Ex: Maria Silva" />
@@ -872,8 +966,8 @@
             <input type="email" id="usr-email" required placeholder="maria@qualidade.com" />
           </div>
           <div class="form-group">
-            <label for="usr-senha">Senha</label>
-            <input type="password" id="usr-senha" required placeholder="••••••••" />
+            <label for="usr-senha">Senha <span id="usr-senha-hint" class="text-muted text-sm">(obrigatória)</span></label>
+            <input type="password" id="usr-senha" placeholder="••••••••" />
           </div>
           <div class="form-group">
             <label for="usr-area">Área</label>
@@ -886,26 +980,29 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="usr-perfil">Perfil</label>
+            <label for="usr-perfil">Perfil base (referência)</label>
             <select id="usr-perfil" required>
-              <option value="analista">Analista / Revisor</option>
-              <option value="aprovador">Aprovador</option>
+              <option value="usuario">Usuário operacional</option>
+              <option value="gestor">Gestor de área</option>
               <option value="master">Master Admin</option>
             </select>
           </div>
+          <p class="text-sm text-muted">
+            O perfil base é apenas referência. Os papéis (Elaborador / Revisor / Aprovador) são definidos por documento.
+          </p>
         </form>
       </div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('modal-usuario')">Cancelar</button>
-        <button class="btn btn-primary" onclick="salvarUsuario()">Cadastrar Usuário</button>
+        <button class="btn btn-primary" onclick="salvarUsuario()">Salvar Usuário</button>
       </div>
     </div>
   </div>
 
   <script>
-    // ========== ESTADO INICIAL ==========
+    // ========== CONSTANTES ==========
     const STATUS_LABELS = {
-      em_analise: 'Em Análise',
+      pendente_revisao: 'Pendente Revisão',
       em_revisao: 'Em Revisão',
       aguardando_aprovacao: 'Aguardando Aprovação',
       aprovado: 'Aprovado',
@@ -918,14 +1015,18 @@
 
     let currentUser = null;
     let currentDocId = null;
+    let editingUserId = null;
 
-    let users = JSON.parse(localStorage.getItem('svd_users')) || [
+    // ========== DADOS ==========
+    let users = JSON.parse(localStorage.getItem('svd_users_v2')) || [
       { id: 1, nome: 'Luan', email: 'luan@qualidade.com', senha: 'admin123', area: 'Qualidade', perfil: 'master', ativo: true },
-      { id: 2, nome: 'Ana Souza', email: 'ana@qualidade.com', senha: '123', area: 'Produção', perfil: 'analista', ativo: true },
-      { id: 3, nome: 'Carlos Lima', email: 'carlos@qualidade.com', senha: '123', area: 'Engenharia', perfil: 'aprovador', ativo: true }
+      { id: 2, nome: 'Ana Souza', email: 'ana@qualidade.com', senha: '123', area: 'Produção', perfil: 'usuario', ativo: true },
+      { id: 3, nome: 'Carlos Lima', email: 'carlos@qualidade.com', senha: '123', area: 'Engenharia', perfil: 'gestor', ativo: true },
+      { id: 4, nome: 'Mariana Costa', email: 'mariana@qualidade.com', senha: '123', area: 'Qualidade', perfil: 'gestor', ativo: true },
+      { id: 5, nome: 'Pedro Alves', email: 'pedro@qualidade.com', senha: '123', area: 'Produção', perfil: 'usuario', ativo: true }
     ];
 
-    let documentos = JSON.parse(localStorage.getItem('svd_docs')) || [
+    let documentos = JSON.parse(localStorage.getItem('svd_docs_v2')) || [
       {
         id: 101,
         codigo: 'POP-QLD-001',
@@ -934,8 +1035,11 @@
         tipo: 'POP',
         versao: '1.0',
         status: 'aprovado',
-        autor: 'Luan',
-        atualizado: '2026-12-01 14:30',
+        elaboradorId: 1,
+        revisorId: 2,
+        aprovadorId: 4,
+        autorNome: 'Luan',
+        atualizado: '01/12/2026 14:30',
         arquivoNome: 'POP-QLD-001.pdf',
         arquivoUrl: '',
         comentarios: [
@@ -943,8 +1047,8 @@
         ],
         historico: [
           { data: '28/11/2026 09:00', texto: 'Documento criado por Luan (v1.0)' },
-          { data: '30/11/2026 16:10', texto: 'Enviado para aprovação' },
-          { data: '01/12/2026 14:30', texto: 'Aprovado por Carlos Lima' }
+          { data: '30/11/2026 16:10', texto: 'Revisão concluída por Ana Souza' },
+          { data: '01/12/2026 14:30', texto: 'Aprovado por Mariana Costa' }
         ]
       },
       {
@@ -955,14 +1059,17 @@
         tipo: 'IT',
         versao: '2.1',
         status: 'aguardando_aprovacao',
-        autor: 'Ana Souza',
-        atualizado: '2026-12-05 11:15',
+        elaboradorId: 2,
+        revisorId: 5,
+        aprovadorId: 3,
+        autorNome: 'Ana Souza',
+        atualizado: '05/12/2026 11:15',
         arquivoNome: 'IT-PRD-014.pdf',
         arquivoUrl: '',
         comentarios: [],
         historico: [
           { data: '04/12/2026 10:00', texto: 'Nova revisão v2.1 submetida por Ana Souza' },
-          { data: '05/12/2026 11:15', texto: 'Encaminhado para aprovação final' }
+          { data: '05/12/2026 11:15', texto: 'Encaminhado para aprovação por Pedro Alves' }
         ]
       },
       {
@@ -972,21 +1079,36 @@
         area: 'Engenharia',
         tipo: 'Política',
         versao: '1.0',
-        status: 'em_analise',
-        autor: 'Carlos Lima',
-        atualizado: '2026-12-07 09:40',
+        status: 'pendente_revisao',
+        elaboradorId: 3,
+        revisorId: 1,
+        aprovadorId: 4,
+        autorNome: 'Carlos Lima',
+        atualizado: '07/12/2026 09:40',
         arquivoNome: 'POL-ENG-003.pdf',
         arquivoUrl: '',
         comentarios: [],
         historico: [
-          { data: '07/12/2026 09:40', texto: 'Documento criado por Carlos Lima (v1.0)' }
+          { data: '07/12/2026 09:40', texto: 'Documento criado por Carlos Lima (v1.0) — aguardando revisão' }
         ]
       }
     ];
 
+    let notificacoes = JSON.parse(localStorage.getItem('svd_notifs_v2')) || [];
+
     function persist() {
-      localStorage.setItem('svd_users', JSON.stringify(users));
-      localStorage.setItem('svd_docs', JSON.stringify(documentos));
+      localStorage.setItem('svd_users_v2', JSON.stringify(users));
+      localStorage.setItem('svd_docs_v2', JSON.stringify(documentos));
+      localStorage.setItem('svd_notifs_v2', JSON.stringify(notificacoes));
+    }
+
+    function getUserById(id) {
+      return users.find(u => u.id === id);
+    }
+
+    function getUserName(id) {
+      const u = getUserById(id);
+      return u ? u.nome : '—';
     }
 
     // ========== LOGIN & SESSÃO ==========
@@ -1005,13 +1127,13 @@
 
       errEl.style.display = 'none';
       currentUser = user;
-      sessionStorage.setItem('svd_session', JSON.stringify(user));
+      sessionStorage.setItem('svd_session_v2', JSON.stringify(user));
       initApp();
     });
 
     function logout() {
       currentUser = null;
-      sessionStorage.removeItem('svd_session');
+      sessionStorage.removeItem('svd_session_v2');
       document.getElementById('app').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
       document.getElementById('login-form').reset();
@@ -1023,16 +1145,16 @@
 
       document.getElementById('user-avatar').textContent = currentUser.nome.charAt(0).toUpperCase();
       document.getElementById('user-name').textContent = currentUser.nome;
-      const roleMap = { master: 'Master Admin', aprovador: 'Aprovador', analista: 'Analista' };
+      const roleMap = { master: 'Master Admin', gestor: 'Gestor de área', usuario: 'Usuário' };
       document.getElementById('user-role').textContent = `${roleMap[currentUser.perfil] || currentUser.perfil} • ${currentUser.area}`;
 
       document.getElementById('nav-usuarios').style.display = currentUser.perfil === 'master' ? 'flex' : 'none';
-      document.getElementById('btn-novo-doc').style.display = 'inline-flex';
 
       const filterArea = document.getElementById('filter-area');
       filterArea.innerHTML = '<option value="">Todas as áreas</option>' +
         AREAS.map(a => `<option value="${a}">${a}</option>`).join('');
 
+      atualizarBadgeNotifs();
       navigate('documentos');
     }
 
@@ -1045,6 +1167,7 @@
       document.getElementById('page-documentos').classList.add('hidden');
       document.getElementById('page-usuarios').classList.add('hidden');
       document.getElementById('page-detalhe').classList.add('hidden');
+      document.getElementById('page-notificacoes').classList.add('hidden');
 
       if (page === 'documentos') {
         document.getElementById('page-documentos').classList.remove('hidden');
@@ -1052,9 +1175,91 @@
       } else if (page === 'usuarios' && currentUser.perfil === 'master') {
         document.getElementById('page-usuarios').classList.remove('hidden');
         renderUsuarios();
+      } else if (page === 'notificacoes') {
+        document.getElementById('page-notificacoes').classList.remove('hidden');
+        renderNotificacoes();
       } else if (page === 'detalhe') {
         document.getElementById('page-detalhe').classList.remove('hidden');
       }
+    }
+
+    // ========== NOTIFICAÇÕES ==========
+    function criarNotificacao(userId, titulo, texto, docId) {
+      notificacoes.unshift({
+        id: Date.now() + Math.random(),
+        userId,
+        titulo,
+        texto,
+        docId,
+        lida: false,
+        data: formatNow()
+      });
+      persist();
+      if (currentUser && currentUser.id === userId) {
+        atualizarBadgeNotifs();
+      }
+    }
+
+    function minhasNotificacoes() {
+      return notificacoes.filter(n => n.userId === currentUser.id);
+    }
+
+    function atualizarBadgeNotifs() {
+      const naoLidas = minhasNotificacoes().filter(n => !n.lida).length;
+      const badge = document.getElementById('notif-badge');
+      if (naoLidas > 0) {
+        badge.textContent = naoLidas > 99 ? '99+' : naoLidas;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderNotificacoes() {
+      const list = document.getElementById('notif-list');
+      const empty = document.getElementById('notif-empty');
+      const mine = minhasNotificacoes();
+
+      if (mine.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = mine.map(n => `
+        <div class="notif-item ${n.lida ? 'read' : ''}" onclick="abrirNotificacao(${n.id}, ${n.docId || 'null'})">
+          <div class="notif-icon">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <div class="notif-body">
+            <div class="notif-title">${n.titulo}</div>
+            <div class="notif-text">${n.texto}</div>
+            <div class="notif-time">${n.data}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function abrirNotificacao(notifId, docId) {
+      const n = notificacoes.find(x => x.id === notifId);
+      if (n) {
+        n.lida = true;
+        persist();
+        atualizarBadgeNotifs();
+      }
+      if (docId) {
+        verDocumento(docId);
+      } else {
+        renderNotificacoes();
+      }
+    }
+
+    function marcarTodasLidas() {
+      minhasNotificacoes().forEach(n => { n.lida = true; });
+      persist();
+      atualizarBadgeNotifs();
+      renderNotificacoes();
     }
 
     // ========== DOCUMENTOS ==========
@@ -1062,12 +1267,17 @@
       const search = document.getElementById('filter-search').value.toLowerCase();
       const status = document.getElementById('filter-status').value;
       const area = document.getElementById('filter-area').value;
+      const papel = document.getElementById('filter-papel').value;
 
       const filtered = documentos.filter(d => {
         const matchSearch = d.titulo.toLowerCase().includes(search) || d.codigo.toLowerCase().includes(search);
         const matchStatus = !status || d.status === status;
         const matchArea = !area || d.area === area;
-        return matchSearch && matchStatus && matchArea;
+        let matchPapel = true;
+        if (papel === 'elaborador') matchPapel = d.elaboradorId === currentUser.id;
+        if (papel === 'revisor') matchPapel = d.revisorId === currentUser.id;
+        if (papel === 'aprovador') matchPapel = d.aprovadorId === currentUser.id;
+        return matchSearch && matchStatus && matchArea && matchPapel;
       });
 
       const tbody = document.getElementById('docs-tbody');
@@ -1080,7 +1290,16 @@
       }
 
       empty.classList.add('hidden');
-      tbody.innerHTML = filtered.map(d => `
+      tbody.innerHTML = filtered.map(d => {
+        const papeis = [];
+        if (d.elaboradorId === currentUser.id) papeis.push('Elaborador');
+        if (d.revisorId === currentUser.id) papeis.push('Revisor');
+        if (d.aprovadorId === currentUser.id) papeis.push('Aprovador');
+        const papeisHtml = papeis.length
+          ? papeis.map(p => `<span class="role-tag">${p}</span>`).join(' ')
+          : '<span class="text-muted text-sm">—</span>';
+
+        return `
         <tr>
           <td><strong>${d.codigo}</strong></td>
           <td>${d.titulo}</td>
@@ -1088,16 +1307,45 @@
           <td>${d.tipo}</td>
           <td>v${d.versao}</td>
           <td><span class="badge badge-${d.status}">${STATUS_LABELS[d.status] || d.status}</span></td>
+          <td>${papeisHtml}</td>
           <td class="text-muted text-sm">${d.atualizado}</td>
-          <td style="text-align:right">
+          <td style="text-align:right;white-space:nowrap">
             <button class="btn btn-outline btn-sm" onclick="verDocumento(${d.id})">Abrir</button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function popularSelectsUsuarios() {
+      const ativos = users.filter(u => u.ativo);
+      const opts = ativos.map(u =>
+        `<option value="${u.id}">${u.nome} (${u.area})</option>`
+      ).join('');
+
+      document.getElementById('doc-elaborador').innerHTML = opts;
+      document.getElementById('doc-revisor').innerHTML = opts;
+      document.getElementById('doc-aprovador').innerHTML = opts;
+
+      // Default: elaborador = usuário logado
+      document.getElementById('doc-elaborador').value = currentUser.id;
+      preencherAprovadorPorArea();
+    }
+
+    function preencherAprovadorPorArea() {
+      const area = document.getElementById('doc-area').value;
+      // Preferência: gestor da área, senão master, senão primeiro ativo
+      let candidato = users.find(u => u.ativo && u.area === area && u.perfil === 'gestor');
+      if (!candidato) candidato = users.find(u => u.ativo && u.perfil === 'master');
+      if (!candidato) candidato = users.find(u => u.ativo);
+      if (candidato) {
+        document.getElementById('doc-aprovador').value = candidato.id;
+      }
     }
 
     function openModalUpload() {
       document.getElementById('form-upload').reset();
+      popularSelectsUsuarios();
       document.getElementById('modal-upload').classList.add('show');
     }
 
@@ -1106,11 +1354,18 @@
       const titulo = document.getElementById('doc-titulo').value.trim();
       const area = document.getElementById('doc-area').value;
       const tipo = document.getElementById('doc-tipo').value;
+      const elaboradorId = parseInt(document.getElementById('doc-elaborador').value, 10);
+      const revisorId = parseInt(document.getElementById('doc-revisor').value, 10);
+      const aprovadorId = parseInt(document.getElementById('doc-aprovador').value, 10);
       const obs = document.getElementById('doc-obs').value.trim();
       const fileInput = document.getElementById('doc-arquivo');
 
       if (!codigo || !titulo) {
         alert('Preencha o código e o título do documento.');
+        return;
+      }
+      if (!elaboradorId || !revisorId || !aprovadorId) {
+        alert('Selecione Elaborador, Revisor e Aprovador.');
         return;
       }
 
@@ -1131,17 +1386,34 @@
         area,
         tipo,
         versao: '1.0',
-        status: 'em_analise',
-        autor: currentUser.nome,
+        status: 'pendente_revisao',
+        elaboradorId,
+        revisorId,
+        aprovadorId,
+        autorNome: getUserName(elaboradorId),
         atualizado: now,
         arquivoNome,
         arquivoUrl,
         comentarios: obs ? [{ autor: currentUser.nome, data: now, texto: obs }] : [],
-        historico: [{ data: now, texto: `Documento criado por ${currentUser.nome} (v1.0)` }]
+        historico: [{
+          data: now,
+          texto: `Documento criado por ${currentUser.nome} (v1.0). Elaborador: ${getUserName(elaboradorId)}, Revisor: ${getUserName(revisorId)}, Aprovador: ${getUserName(aprovadorId)}`
+        }]
       };
 
       documentos.unshift(novoDoc);
       persist();
+
+      // Notificar revisor
+      if (revisorId !== currentUser.id) {
+        criarNotificacao(
+          revisorId,
+          'Novo documento para revisão',
+          `${codigo} — ${titulo} aguarda sua análise.`,
+          novoDoc.id
+        );
+      }
+
       closeModal('modal-upload');
       renderDocumentos();
     }
@@ -1154,7 +1426,7 @@
 
       document.getElementById('detalhe-titulo').textContent = `${doc.codigo} — ${doc.titulo}`;
 
-      // Preview
+      // Preview (sempre visível na tela; download só se aprovado)
       const previewEl = document.getElementById('preview-container');
       if (doc.arquivoUrl) {
         if (doc.arquivoNome.toLowerCase().endsWith('.pdf')) {
@@ -1178,34 +1450,75 @@
         <div class="meta-row"><span class="label">Área</span><span class="value">${doc.area}</span></div>
         <div class="meta-row"><span class="label">Tipo</span><span class="value">${doc.tipo}</span></div>
         <div class="meta-row"><span class="label">Versão</span><span class="value">v${doc.versao}</span></div>
-        <div class="meta-row"><span class="label">Autor</span><span class="value">${doc.autor}</span></div>
         <div class="meta-row"><span class="label">Status</span><span class="value"><span class="badge badge-${doc.status}">${STATUS_LABELS[doc.status]}</span></span></div>
         <div class="meta-row"><span class="label">Atualizado</span><span class="value">${doc.atualizado}</span></div>
       `;
 
-      // Ações de fluxo
+      // Papéis
+      document.getElementById('detalhe-papeis').innerHTML = `
+        <div class="meta-row"><span class="label">Elaborador</span><span class="value">${getUserName(doc.elaboradorId)}</span></div>
+        <div class="meta-row"><span class="label">Revisor</span><span class="value">${getUserName(doc.revisorId)}</span></div>
+        <div class="meta-row"><span class="label">Aprovador</span><span class="value">${getUserName(doc.aprovadorId)}</span></div>
+      `;
+
+      // Ações de fluxo + download + exclusão
       const acoesBox = document.getElementById('detalhe-acoes-box');
+      const headerActions = document.getElementById('detalhe-actions');
       let btns = '';
-      if (doc.status === 'em_analise' || doc.status === 'devolvido') {
-        btns += `<button class="btn btn-warning btn-sm" onclick="mudarStatus('em_revisao')">Enviar para Revisão</button>`;
-        btns += `<button class="btn btn-primary btn-sm" onclick="mudarStatus('aguardando_aprovacao')">Enviar para Aprovação</button>`;
+      let headerBtns = '';
+
+      const isMaster = currentUser.perfil === 'master';
+      const isElaborador = doc.elaboradorId === currentUser.id;
+      const isRevisor = doc.revisorId === currentUser.id;
+      const isAprovador = doc.aprovadorId === currentUser.id;
+      const podeExcluir = (isMaster || isElaborador) && doc.status !== 'aprovado' && doc.status !== 'obsoleto';
+
+      // Download: SOMENTE se aprovado
+      if (doc.status === 'aprovado') {
+        if (doc.arquivoUrl) {
+          headerBtns += `<a class="btn btn-success btn-sm" href="${doc.arquivoUrl}" download="${doc.arquivoNome}">Baixar arquivo</a>`;
+        } else {
+          headerBtns += `<button class="btn btn-success btn-sm" disabled title="Arquivo não disponível para download neste ambiente de demonstração">Baixar (sem arquivo)</button>`;
+        }
+      } else {
+        headerBtns += `<button class="btn btn-outline btn-sm" disabled title="Download liberado apenas após aprovação do gestor">Download bloqueado</button>`;
       }
-      if (doc.status === 'em_revisao') {
-        btns += `<button class="btn btn-primary btn-sm" onclick="mudarStatus('aguardando_aprovacao')">Concluir Revisão (Aprovação)</button>`;
-        btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('devolvido')">Devolver ao Autor</button>`;
+
+      if (podeExcluir) {
+        headerBtns += `<button class="btn btn-danger btn-sm" onclick="excluirDocumento()">Excluir documento</button>`;
       }
-      if (doc.status === 'aguardando_aprovacao' && (currentUser.perfil === 'aprovador' || currentUser.perfil === 'master')) {
+
+      // Fluxo de status
+      if ((doc.status === 'pendente_revisao' || doc.status === 'devolvido') && (isRevisor || isMaster)) {
+        btns += `<button class="btn btn-warning btn-sm" onclick="mudarStatus('em_revisao')">Iniciar Revisão</button>`;
+      }
+
+      if (doc.status === 'em_revisao' && (isRevisor || isMaster)) {
+        btns += `<button class="btn btn-primary btn-sm" onclick="concluirRevisao()">Marcar como Revisado e enviar para Aprovação</button>`;
+        btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('devolvido')">Devolver ao Elaborador</button>`;
+      }
+
+      if (doc.status === 'aguardando_aprovacao' && (isAprovador || isMaster)) {
         btns += `<button class="btn btn-success btn-sm" onclick="mudarStatus('aprovado')">Aprovar Documento</button>`;
         btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('devolvido')">Devolver para Ajustes</button>`;
       }
-      if (doc.status === 'aprovado' && currentUser.perfil === 'master') {
+
+      if (doc.status === 'aprovado' && isMaster) {
         btns += `<button class="btn btn-outline btn-sm" onclick="novaRevisao()">Iniciar Nova Revisão</button>`;
         btns += `<button class="btn btn-danger btn-sm" onclick="mudarStatus('obsoleto')">Marcar como Obsoleto</button>`;
       }
+
       if (!btns) {
-        btns = `<p class="text-sm text-muted">Nenhuma ação de fluxo disponível para seu perfil neste status.</p>`;
+        btns = `<p class="text-sm text-muted">Nenhuma ação de fluxo disponível para seu papel neste status.</p>`;
       }
+
+      // Aviso de download
+      if (doc.status !== 'aprovado') {
+        btns = `<div class="alert alert-warning" style="margin-bottom:10px">Download bloqueado até a aprovação final do gestor.</div>` + btns;
+      }
+
       acoesBox.innerHTML = btns;
+      headerActions.innerHTML = headerBtns;
 
       // Comentários
       renderComentarios(doc);
@@ -1225,14 +1538,66 @@
       const doc = documentos.find(d => d.id === currentDocId);
       if (!doc) return;
       const now = formatNow();
+      const anterior = doc.status;
       doc.status = novoStatus;
       doc.atualizado = now;
       doc.historico.unshift({
         data: now,
-        texto: `Status alterado para "${STATUS_LABELS[novoStatus]}" por ${currentUser.nome}`
+        texto: `Status alterado de "${STATUS_LABELS[anterior]}" para "${STATUS_LABELS[novoStatus]}" por ${currentUser.nome}`
       });
+
+      // Notificações por transição
+      if (novoStatus === 'aguardando_aprovacao') {
+        criarNotificacao(
+          doc.aprovadorId,
+          'Documento aguardando sua aprovação',
+          `${doc.codigo} — ${doc.titulo} foi revisado e aguarda aprovação.`,
+          doc.id
+        );
+        // Também avisa o revisor (conforme pedido)
+        if (doc.revisorId !== doc.aprovadorId) {
+          criarNotificacao(
+            doc.revisorId,
+            'Documento enviado para aprovação',
+            `${doc.codigo} — ${doc.titulo} foi encaminhado ao aprovador.`,
+            doc.id
+          );
+        }
+      }
+
+      if (novoStatus === 'aprovado') {
+        criarNotificacao(
+          doc.elaboradorId,
+          'Documento aprovado',
+          `${doc.codigo} — ${doc.titulo} foi aprovado por ${currentUser.nome}.`,
+          doc.id
+        );
+        if (doc.revisorId !== doc.elaboradorId) {
+          criarNotificacao(
+            doc.revisorId,
+            'Documento aprovado',
+            `${doc.codigo} — ${doc.titulo} foi aprovado.`,
+            doc.id
+          );
+        }
+      }
+
+      if (novoStatus === 'devolvido') {
+        criarNotificacao(
+          doc.elaboradorId,
+          'Documento devolvido',
+          `${doc.codigo} — ${doc.titulo} foi devolvido por ${currentUser.nome}. Verifique os comentários.`,
+          doc.id
+        );
+      }
+
       persist();
+      atualizarBadgeNotifs();
       verDocumento(currentDocId);
+    }
+
+    function concluirRevisao() {
+      mudarStatus('aguardando_aprovacao');
     }
 
     function novaRevisao() {
@@ -1241,14 +1606,39 @@
       const now = formatNow();
       const major = parseInt(doc.versao.split('.')[0], 10) + 1;
       doc.versao = `${major}.0`;
-      doc.status = 'em_revisao';
+      doc.status = 'pendente_revisao';
       doc.atualizado = now;
       doc.historico.unshift({
         data: now,
         texto: `Iniciada revisão v${doc.versao} por ${currentUser.nome}`
       });
+      criarNotificacao(
+        doc.revisorId,
+        'Nova revisão iniciada',
+        `${doc.codigo} — ${doc.titulo} (v${doc.versao}) aguarda revisão.`,
+        doc.id
+      );
       persist();
+      atualizarBadgeNotifs();
       verDocumento(currentDocId);
+    }
+
+    function excluirDocumento() {
+      const doc = documentos.find(d => d.id === currentDocId);
+      if (!doc) return;
+      if (doc.status === 'aprovado' || doc.status === 'obsoleto') {
+        alert('Documentos aprovados ou obsoletos não podem ser excluídos.');
+        return;
+      }
+      if (!confirm(`Tem certeza que deseja excluir o documento "${doc.codigo} — ${doc.titulo}"?\nEsta ação não pode ser desfeita.`)) {
+        return;
+      }
+      documentos = documentos.filter(d => d.id !== currentDocId);
+      // Remove notificações ligadas
+      notificacoes = notificacoes.filter(n => n.docId !== currentDocId);
+      persist();
+      atualizarBadgeNotifs();
+      navigate('documentos');
     }
 
     function renderComentarios(doc) {
@@ -1289,12 +1679,14 @@
           <td><strong>${u.nome}</strong></td>
           <td>${u.email}</td>
           <td>${u.area}</td>
+          <td>${u.perfil === 'master' ? 'Master Admin' : u.perfil === 'gestor' ? 'Gestor de área' : 'Usuário'}</td>
           <td>
             <span class="badge ${u.ativo ? 'badge-aprovado' : 'badge-cancelado'}">
               ${u.ativo ? 'Ativo' : 'Inativo'}
             </span>
           </td>
-          <td style="text-align:right">
+          <td style="text-align:right;white-space:nowrap">
+            <button class="btn btn-outline btn-sm" onclick="openModalEditarUsuario(${u.id})">Editar</button>
             ${u.email !== 'luan@qualidade.com' ? `
               <button class="btn btn-outline btn-sm" onclick="toggleUser(${u.id})">
                 ${u.ativo ? 'Desativar' : 'Ativar'}
@@ -1306,7 +1698,28 @@
     }
 
     function openModalUsuario() {
+      editingUserId = null;
+      document.getElementById('modal-usuario-titulo').textContent = 'Novo Usuário';
       document.getElementById('form-usuario').reset();
+      document.getElementById('usr-id').value = '';
+      document.getElementById('usr-senha').required = true;
+      document.getElementById('usr-senha-hint').textContent = '(obrigatória)';
+      document.getElementById('modal-usuario').classList.add('show');
+    }
+
+    function openModalEditarUsuario(id) {
+      const u = getUserById(id);
+      if (!u) return;
+      editingUserId = id;
+      document.getElementById('modal-usuario-titulo').textContent = 'Editar Usuário';
+      document.getElementById('usr-id').value = u.id;
+      document.getElementById('usr-nome').value = u.nome;
+      document.getElementById('usr-email').value = u.email;
+      document.getElementById('usr-senha').value = '';
+      document.getElementById('usr-senha').required = false;
+      document.getElementById('usr-senha-hint').textContent = '(deixe em branco para manter)';
+      document.getElementById('usr-area').value = u.area;
+      document.getElementById('usr-perfil').value = u.perfil;
       document.getElementById('modal-usuario').classList.add('show');
     }
 
@@ -1316,19 +1729,49 @@
       const senha = document.getElementById('usr-senha').value;
       const area = document.getElementById('usr-area').value;
       const perfil = document.getElementById('usr-perfil').value;
+      const idVal = document.getElementById('usr-id').value;
 
-      if (!nome || !email || !senha) {
-        alert('Preencha todos os campos obrigatórios.');
+      if (!nome || !email) {
+        alert('Preencha nome e e-mail.');
         return;
       }
 
-      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-        alert('Já existe um usuário com este e-mail.');
-        return;
+      if (idVal) {
+        // Edição
+        const u = getUserById(parseInt(idVal, 10));
+        if (!u) return;
+        if (users.some(x => x.id !== u.id && x.email.toLowerCase() === email.toLowerCase())) {
+          alert('Já existe um usuário com este e-mail.');
+          return;
+        }
+        u.nome = nome;
+        u.email = email;
+        u.area = area;
+        u.perfil = perfil;
+        if (senha) u.senha = senha;
+        persist();
+      } else {
+        // Novo
+        if (!senha) {
+          alert('Informe uma senha para o novo usuário.');
+          return;
+        }
+        if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+          alert('Já existe um usuário com este e-mail.');
+          return;
+        }
+        users.push({
+          id: Date.now(),
+          nome,
+          email,
+          senha,
+          area,
+          perfil,
+          ativo: true
+        });
+        persist();
       }
 
-      users.push({ id: Date.now(), nome, email, senha, area, perfil, ativo: true });
-      persist();
       closeModal('modal-usuario');
       renderUsuarios();
     }
@@ -1353,12 +1796,19 @@
       return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
-    // Restaurar sessão se recarregar a página
+    // Restaurar sessão
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = sessionStorage.getItem('svd_session');
+      const saved = sessionStorage.getItem('svd_session_v2');
       if (saved) {
         currentUser = JSON.parse(saved);
-        initApp();
+        // Atualiza referência do usuário caso tenha sido editado
+        const fresh = users.find(u => u.id === currentUser.id);
+        if (fresh && fresh.ativo) {
+          currentUser = fresh;
+          initApp();
+        } else {
+          sessionStorage.removeItem('svd_session_v2');
+        }
       }
     });
   </script>
